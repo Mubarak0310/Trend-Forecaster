@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-sm: 0.3rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  /* Dark Command Center Theme */
+  --background: 240 10% 4%;
+  --foreground: 210 40% 98%;
+  
+  --card: 240 12% 8%;
+  --card-foreground: 210 40% 98%;
+  
+  --popover: 240 12% 8%;
+  --popover-foreground: 210 40% 98%;
+  
+  /* Deep Violet: #8b5cf6 -> 258 90% 66% */
+  --primary: 258 90% 66%;
+  --primary-foreground: 210 40% 98%;
+  
+  --secondary: 240 10% 15%;
+  --secondary-foreground: 210 40% 98%;
+  
+  --muted: 240 10% 15%;
+  --muted-foreground: 215 20% 65%;
+  
+  --accent: 258 90% 66%;
+  --accent-foreground: 210 40% 98%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 240 15% 20%;
+  --input: 240 15% 20%;
+  --ring: 258 90% 66%;
+  
+  /* Trend Colors */
+  --color-trend-high: 258 90% 66%; /* Violet */
+  --color-trend-medium: 43 96% 56%; /* Yellow */
+  --color-trend-low: 215 16% 47%; /* Gray */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+    /* Custom background pattern over solid color */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.05), transparent 25%);
+  }
+  
+  /* Scrollbar styling for command center feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+.glass-panel {
+  @apply bg-card/60 backdrop-blur-xl border border-white/5 shadow-xl shadow-black/40;
+}
+
+.neon-border {
+  @apply border border-primary/30 shadow-[0_0_15px_rgba(139,92,246,0.15)];
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(139,92,246,0.5);
+}

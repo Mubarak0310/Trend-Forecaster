@@ -1,0 +1,15 @@
+packages:
+  "recharts": "For sparklines and time-series line charts"
+  "framer-motion": "For page transitions and micro-interactions"
+  "clsx": "For conditional class names"
+  "tailwind-merge": "For merging tailwind classes"
+  "date-fns": "For formatting timestamps in charts"
+
+images:
+  - path: "artifacts/trend-dashboard/public/images/bg-command.png"
+    description: "Abstract high-tech futuristic command center background with subtle dark slate and deep violet glowing geometric grid lines, highly blurred and atmospheric, 4k resolution"
+    aspect_ratio: "16:9"
+
+notes:
+  - API endpoints provided via @workspace/api-client-react hooks
+  - Data refresh configured to 30s intervals via react-query options

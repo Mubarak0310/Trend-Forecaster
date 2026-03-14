@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Social Media Trend Prediction System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: trends
+    description: Social media trend operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,89 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /trends/top:
+    get:
+      operationId: getTopTrending
+      tags: [trends]
+      summary: Get top trending hashtags
+      description: Returns the top currently trending hashtags with engagement metrics
+      responses:
+        "200":
+          description: Top trending hashtags
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrendingHashtag"
+
+  /trends/predicted:
+    get:
+      operationId: getPredictedViral
+      tags: [trends]
+      summary: Get predicted viral topics
+      description: Returns hashtags predicted to go viral based on ML analysis
+      responses:
+        "200":
+          description: Predicted viral topics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PredictedTopic"
+
+  /trends/engagement:
+    get:
+      operationId: getEngagementMetrics
+      tags: [trends]
+      summary: Get engagement metrics
+      description: Returns overall platform engagement metrics and statistics
+      responses:
+        "200":
+          description: Engagement metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EngagementMetrics"
+
+  /trends/hashtag/{tag}/history:
+    get:
+      operationId: getHashtagHistory
+      tags: [trends]
+      summary: Get hashtag 24-hour history
+      description: Returns temporal evolution data for a specific hashtag over the last 24 hours
+      parameters:
+        - name: tag
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Hashtag history data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HashtagHistory"
+
+  /trends/ranked:
+    get:
+      operationId: getRankedHashtags
+      tags: [trends]
+      summary: Get ranked hashtags list
+      description: Returns all tracked hashtags ranked by trend probability score
+      responses:
+        "200":
+          description: Ranked hashtags
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RankedHashtag"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +118,211 @@ components:
       required:
         - status
 
+    SparklinePoint:
+      type: object
+      properties:
+        time:
+          type: string
+        value:
+          type: number
+      required:
+        - time
+        - value
+
+    TrendingHashtag:
+      type: object
+      properties:
+        id:
+          type: string
+        tag:
+          type: string
+        currentEngagement:
+          type: number
+        likes:
+          type: number
+        shares:
+          type: number
+        postFrequency:
+          type: number
+        trendScore:
+          type: number
+          description: 0-100 trend probability score
+        growth:
+          type: number
+          description: Percentage growth in last hour
+        sentiment:
+          type: string
+          enum: [positive, neutral, negative]
+        sentimentScore:
+          type: number
+        sparkline:
+          type: array
+          items:
+            $ref: "#/components/schemas/SparklinePoint"
+        category:
+          type: string
+      required:
+        - id
+        - tag
+        - currentEngagement
+        - likes
+        - shares
+        - postFrequency
+        - trendScore
+        - growth
+        - sentiment
+        - sentimentScore
+        - sparkline
+        - category
+
+    PredictedTopic:
+      type: object
+      properties:
+        id:
+          type: string
+        tag:
+          type: string
+        predictedPeakTime:
+          type: string
+        viralProbability:
+          type: number
+        currentMomentum:
+          type: number
+        predictedEngagement:
+          type: number
+        sentiment:
+          type: string
+          enum: [positive, neutral, negative]
+        sentimentScore:
+          type: number
+        reasoning:
+          type: string
+        category:
+          type: string
+      required:
+        - id
+        - tag
+        - predictedPeakTime
+        - viralProbability
+        - currentMomentum
+        - predictedEngagement
+        - sentiment
+        - sentimentScore
+        - reasoning
+        - category
+
+    EngagementMetrics:
+      type: object
+      properties:
+        totalPosts:
+          type: number
+        totalLikes:
+          type: number
+        totalShares:
+          type: number
+        avgSentimentScore:
+          type: number
+        activeHashtags:
+          type: number
+        trendingTopics:
+          type: number
+        platformActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/SparklinePoint"
+        topCategories:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: number
+            required:
+              - name
+              - count
+      required:
+        - totalPosts
+        - totalLikes
+        - totalShares
+        - avgSentimentScore
+        - activeHashtags
+        - trendingTopics
+        - platformActivity
+        - topCategories
+
+    HashtagHistory:
+      type: object
+      properties:
+        tag:
+          type: string
+        dataPoints:
+          type: array
+          items:
+            type: object
+            properties:
+              hour:
+                type: string
+              engagement:
+                type: number
+              likes:
+                type: number
+              shares:
+                type: number
+              posts:
+                type: number
+              trendScore:
+                type: number
+            required:
+              - hour
+              - engagement
+              - likes
+              - shares
+              - posts
+              - trendScore
+        movingAverage:
+          type: array
+          items:
+            $ref: "#/components/schemas/SparklinePoint"
+        peakHour:
+          type: string
+        totalEngagement:
+          type: number
+      required:
+        - tag
+        - dataPoints
+        - movingAverage
+        - peakHour
+        - totalEngagement
+
+    RankedHashtag:
+      type: object
+      properties:
+        rank:
+          type: number
+        tag:
+          type: string
+        trendScore:
+          type: number
+        tier:
+          type: string
+          enum: [high, medium, low]
+        engagement:
+          type: number
+        growth:
+          type: number
+        sentiment:
+          type: string
+          enum: [positive, neutral, negative]
+        category:
+          type: string
+      required:
+        - rank
+        - tag
+        - trendScore
+        - tier
+        - engagement
+        - growth
+        - sentiment
+        - category
